@@ -1,10 +1,11 @@
 variable "project" {
     type = string
+    default = "rakesh"
   
 }
 variable "environment" {
     type = string
-    default = "dev"
+    default = "vpc"
   
 }
 variable "cidr_blocks" {
@@ -14,11 +15,37 @@ variable "cidr_blocks" {
 }
 variable "vpc_tags" {
     default = {}
-    type = string
+    type = map
   
 }
 variable "igw_tags" {
-    type = string
+    type = map 
     default = {}
   
 }
+variable "public_subnet_cidr" {
+    type = list 
+    default = ["10.0.1.0/24", "10.0.2.0/24"]
+
+}
+variable "private_subnet_cidr" {
+    type = list
+    default = ["10.0.11.0/24", "10.0.22.0/24"]
+  
+}
+
+
+variable "public_subnet_tags" {
+    default = {}
+    type = map
+  
+}
+
+
+
+variable "private_subnet_tags" {
+    default = {}
+    type = map
+  
+}
+
